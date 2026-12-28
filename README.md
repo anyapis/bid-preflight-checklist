@@ -29,6 +29,22 @@ python3 check_docx_fingerprint.py 技术标暗标终稿.pdf
 
 > 不习惯命令行？也可直接使用免安装网页版（纯内存零落盘，额外支持深度 PDF 串名、乱码与空白页排查）：https://console.autobid.net.cn/check
 
+### 作为 AI Agent Skill / 本地 MCP Server 接入（Claude Code / Cursor / Antigravity）
+
+- **Agent Skill**：直接复用 [`skills/bid-preflight-check/SKILL.md`](./skills/bid-preflight-check/SKILL.md)（标准跨平台 Skill 格式，让你的 AI 编程/办公助手在交标前自动排查 `.docx`/`.pdf` 暗标指纹）。
+- **零依赖本地 MCP Server（stdio）**：本仓库内置 [`mcp_server.py`](./mcp_server.py)（纯 Python 3 标准库实现，无需 `pip install`，100% 本地离线），在客户端 MCP 配置中加入即可暴露 `check_bid_fingerprint` 与 `clean_docx_fingerprint` 两个工具：
+
+```json
+{
+  "mcpServers": {
+    "autobid-preflight-local": {
+      "command": "python3",
+      "args": ["/绝对路径/bid-preflight-checklist/mcp_server.py"]
+    }
+  }
+}
+```
+
 ---
 
 ## 一、交标前 5 分钟防废标 20 项红线自检清单
