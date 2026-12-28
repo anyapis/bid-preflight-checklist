@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 mcp_server.py — 零第三方依赖的本地 stdio MCP Server（JSON-RPC 2.0）
-为 Cursor / Antigravity 等支持 MCP 协议的本地客户端暴露 2 个纯本地工具：
+为支持 MCP 协议的本地 AI Agent 客户端（适配 DeepSeek / Kimi / GLM 等国产大模型生态）暴露 2 个纯本地工具：
   1. check_bid_fingerprint: 检测 .docx / .pdf 暗标作者指纹、批注修订、占位符与自定义禁词
   2. clean_docx_fingerprint: 生成清零作者与单位元数据的 *_clean.docx 脱敏副本（不覆盖原文件）
 
