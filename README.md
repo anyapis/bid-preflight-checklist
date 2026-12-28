@@ -9,6 +9,28 @@
 
 ---
 
+## 快速开始：一键本地排查 & 清理 Word/PDF 暗标作者指纹（零依赖）
+
+本仓库内置纯 Python 3 标准库脚本 [`check_docx_fingerprint.py`](./check_docx_fingerprint.py)（无需 `pip install`，100% 本地离线运行，绝不联网上传文件）：
+
+```bash
+# 1. 扫描 Word (.docx) 底层作者/修改人/单位指纹、批注修订、页眉页脚与未填占位符
+python3 check_docx_fingerprint.py 技术标暗标终稿.docx
+
+# 2. 追加自定义暗标禁词扫描（公司简称、项目经理姓名等）
+python3 check_docx_fingerprint.py 技术标暗标终稿.docx --keywords 某某科技,某某公司,张三
+
+# 3. 一键输出清零作者与单位指纹的干净副本（*_clean.docx，不覆盖原稿）
+python3 check_docx_fingerprint.py 技术标暗标终稿.docx --clean
+
+# 4. 扫描 PDF 头部 Author / Title / Creator 元数据
+python3 check_docx_fingerprint.py 技术标暗标终稿.pdf
+```
+
+> 不习惯命令行？也可直接使用免安装网页版（纯内存零落盘，额外支持深度 PDF 串名、乱码与空白页排查）：https://console.autobid.net.cn/check
+
+---
+
 ## 一、交标前 5 分钟防废标 20 项红线自检清单
 
 ### 1. 资格与红线响应（1–5）
